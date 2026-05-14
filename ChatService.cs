@@ -8,7 +8,7 @@ namespace SyncChat.Mobile
         private TcpClient? _client;
         private NetworkStream? _stream;
         private bool _isConnected;
-
+        //hi
         public async Task<bool> ConnectAsync(string host, int port)
         {
             try
@@ -42,11 +42,5 @@ namespace SyncChat.Mobile
             return Encoding.UTF8.GetString(buffer, 0, bytesRead);
         }
 
-        public void Disconnect()
-        {
-            _stream?.Close();
-            _client?.Close();
-            _isConnected = false;
-        }
     }
 }
