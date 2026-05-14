@@ -3,25 +3,59 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="SyncChat.Mobile.MainPage"
              Title="SyncChat"
-             BackgroundColor="#1E1E1E">
+             BackgroundColor="#1E1E1E"
+             x:Name="ChatPage">
 
     <Grid RowDefinitions="Auto,*,Auto">
         
         <Label Grid.Row="0" Text="SyncChat" 
-               FontSize="24" 
+               FontSize="22" 
+               FontAttributes="Bold"
                HorizontalOptions="Center" 
                Margin="10"
                TextColor="#FFFFFF"/>
 
-        <CollectionView Grid.Row="1" x:Name="MessagesList" Margin="10">
+        <CollectionView Grid.Row="1" 
+                        x:Name="MessagesList" 
+                        Margin="10,0"
+                        VerticalScrollBarVisibility="Never">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <Grid Margin="0,5">
-                        <Border BackgroundColor="#2D2D2D"
+                    <Grid Margin="0,3"
+                          HorizontalOptions="FillAndExpand">
+                        <Grid.Triggers>
+                            <DataTrigger TargetType="Grid"
+                                         Binding="{Binding IsFromMe}"
+                                         Value="True">
+                                <Setter Property="HorizontalOptions" Value="End" />
+                            </DataTrigger>
+                            <DataTrigger TargetType="Grid"
+                                         Binding="{Binding IsFromMe}"
+                                         Value="False">
+                                <Setter Property="HorizontalOptions" Value="Start" />
+                            </DataTrigger>
+                        </Grid.Triggers>
+
+                        <Border x:Name="MessageBubble"
                                 StrokeThickness="0"
-                                Padding="10">
-                            <Label Text="{Binding .}" 
-                                   TextColor="#FFFFFF" 
+                                Padding="12,8"
+                                MaximumWidthRequest="280">
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border"
+                                             Binding="{Binding IsFromMe}"
+                                             Value="True">
+                                    <Setter Property="BackgroundColor" Value="#2E4A7A" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Border"
+                                             Binding="{Binding IsFromMe}"
+                                             Value="False">
+                                    <Setter Property="BackgroundColor" Value="#3A3A3A" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            
+                            <Label Text="{Binding Text}"
+                                   TextColor="#FFFFFF"
+                                   FontSize="15"
                                    LineBreakMode="WordWrap"/>
                         </Border>
                     </Grid>
@@ -29,17 +63,29 @@
             </CollectionView.ItemTemplate>
         </CollectionView>
 
-        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="10">
+        <Grid Grid.Row="2" 
+              ColumnDefinitions="*,Auto" 
+              Margin="10,5,10,15"
+              BackgroundColor="#2D2D2D"
+              ColumnSpacing="8">
+            
             <Entry x:Name="MessageEntry" 
                    Placeholder="Введите сообщение..." 
                    PlaceholderColor="#888888"
                    TextColor="#FFFFFF"
-                   BackgroundColor="#333333"/>
+                   BackgroundColor="#3A3A3A"
+                   FontSize="15"
+                   MinimumHeightRequest="40"
+                   VerticalOptions="Center"/>
+            
             <Button Grid.Column="1" 
-                    Text="Отправить" 
+                    Text="➤"
                     TextColor="#FFFFFF"
                     BackgroundColor="#2E4A7A"
-                    Clicked="OnSendClicked" />
+                    WidthRequest="50"
+                    HeightRequest="40"
+                    Clicked="OnSendClicked"
+                    VerticalOptions="Center"/>
         </Grid>
         
     </Grid>

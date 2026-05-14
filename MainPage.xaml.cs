@@ -5,34 +5,59 @@ namespace SyncChat.Mobile;
 public partial class MainPage : ContentPage
 {
     private ChatService _chatService;
-    private ObservableCollection<string> _messages;
+    private ObservableCollection<ChatMessage> _messages;
     private string? _nickname;
+
+    public class ChatMessage
+    {
+        public string Text { get; set; } = "";
+        public bool IsFromMe { get; set; }
+    }
 
     public MainPage()
     {
         InitializeComponent();
+        
         _chatService = new ChatService();
-        _messages = new ObservableCollection<string>();
+        _messages = new ObservableCollection<ChatMessage>();
         MessagesList.ItemsSource = _messages;
         
         _nickname = $"Phone_{new Random().Next(100, 999)}";
         
         ConnectToServer();
+        
+        _messages.CollectionChanged += (s, e) =>
+        {
+            if (_messages.Count > 0 && MessagesList != null)
+            {
+                MainThread.BeginInvokeOnMainThread(() =>
+                {
+                    Task.Delay(100);
+                });
+            }
+        };
     }
 
     private async void ConnectToServer()
     {
-        bool connected = await _chatService.ConnectAsync("45.132.18.237", 8888);
-        
-        if (connected)
+        try
         {
-            AddMessage($"✓ Подключено как {_nickname}");
-            await _chatService.SendMessageAsync(_nickname);
-            _ = Task.Run(ReceiveMessages);
+            bool connected = await _chatService.ConnectAsync("45.132.18.237", 8888);
+            
+            if (connected)
+            {
+                AddMessage($"✓ Подключено как {_nickname}", true);
+                await _chatService.SendMessageAsync(_nickname ?? "Аноним");
+                _ = Task.Run(ReceiveMessages);
+            }
+            else
+            {
+                AddMessage("✗ Ошибка подключения к серверу", true);
+            }
         }
-        else
+        catch (Exception ex)
         {
-            AddMessage("✗ Ошибка подключения к серверу");
+            AddMessage($"✗ Ошибка: {ex.Message}", true);
         }
     }
 
@@ -42,7 +67,7 @@ public partial class MainPage : ContentPage
         if (string.IsNullOrWhiteSpace(text)) return;
         
         string fullMessage = $"[{_nickname}]: {text}";
-        AddMessage(fullMessage);
+        AddMessage(fullMessage, true);
         await _chatService.SendMessageAsync(fullMessage);
         MessageEntry.Text = "";
     }
@@ -56,7 +81,7 @@ public partial class MainPage : ContentPage
                 string msg = await _chatService.ReceiveMessageAsync();
                 if (!string.IsNullOrEmpty(msg))
                 {
-                    MainThread.BeginInvokeOnMainThread(() => AddMessage(msg));
+                    MainThread.BeginInvokeOnMainThread(() => AddMessage(msg, false));
                 }
             }
             catch
@@ -66,14 +91,11 @@ public partial class MainPage : ContentPage
         }
     }
 
-    private void AddMessage(string text)
+    private void AddMessage(string text, bool isFromMe)
     {
-        _messages.Add(text);
         MainThread.BeginInvokeOnMainThread(() =>
         {
-            if (_messages.Count > 0)
-                MessagesList.ScrollTo(_messages.Last());
+            _messages.Add(new ChatMessage { Text = text, IsFromMe = isFromMe });
         });
     }
 }
-
