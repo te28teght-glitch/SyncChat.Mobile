@@ -2,27 +2,44 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="SyncChat.Mobile.MainPage"
-             Title="SyncChat">
+             Title="SyncChat"
+             BackgroundColor="#1E1E1E">
 
     <Grid RowDefinitions="Auto,*,Auto">
         
-        <Label Grid.Row="0" Text="SyncChat" FontSize="24" HorizontalOptions="Center" Margin="10"/>
+        <Label Grid.Row="0" Text="SyncChat" 
+               FontSize="24" 
+               HorizontalOptions="Center" 
+               Margin="10"
+               TextColor="#FFFFFF"/>
 
         <CollectionView Grid.Row="1" x:Name="MessagesList" Margin="10">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <Grid Margin="0,5">
-                        <Frame>
-                            <Label Text="{Binding .}" LineBreakMode="WordWrap"/>
-                        </Frame>
+                        <Border BackgroundColor="#2D2D2D"
+                                StrokeThickness="0"
+                                Padding="10">
+                            <Label Text="{Binding .}" 
+                                   TextColor="#FFFFFF" 
+                                   LineBreakMode="WordWrap"/>
+                        </Border>
                     </Grid>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
 
         <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="10">
-            <Entry x:Name="MessageEntry" Placeholder="Введите сообщение..." />
-            <Button Grid.Column="1" Text="Отправить" Clicked="OnSendClicked" />
+            <Entry x:Name="MessageEntry" 
+                   Placeholder="Введите сообщение..." 
+                   PlaceholderColor="#888888"
+                   TextColor="#FFFFFF"
+                   BackgroundColor="#333333"/>
+            <Button Grid.Column="1" 
+                    Text="Отправить" 
+                    TextColor="#FFFFFF"
+                    BackgroundColor="#2E4A7A"
+                    Clicked="OnSendClicked" />
         </Grid>
         
     </Grid>
