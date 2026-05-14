@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SyncChat.Mobile")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+cd1a306dbb1f10fbf6d5cd691e0f05c9226c08fc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+7a440c031352d599460716308d935ff42b433ef3")]
 [assembly: System.Reflection.AssemblyProductAttribute("SyncChat.Mobile")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SyncChat.Mobile")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
